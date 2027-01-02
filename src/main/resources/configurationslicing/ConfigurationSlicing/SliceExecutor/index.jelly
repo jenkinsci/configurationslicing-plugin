@@ -1,22 +1,20 @@
 <?jelly escape-by-default='true'?>
-<j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:d="jelly:define" xmlns:l="/lib/layout" xmlns:t="/lib/hudson" xmlns:f="/lib/form" xmlns:i="jelly:fmt">
-  <l:layout title="${it.displayName}" norefresh="true">
-    <st:include page="sidepanel-executor.jelly" it="${it}"/>
-    <l:main-panel>
-      <f:form method="post" name="sliceconfig" action="sliceconfigSubmit">
-        <f:block>
-          <j:set var="worklist" value="${it.worklist}"/>
-          <j:set var="viewDisplayPart" value="${it.viewDisplayPart}"/>
-          <st:include page="sliceconfig.jelly" it="${it.slice}"/>
-        </f:block>
-        <f:block>
-			<div id="bottom-sticker" > 
-				<div class="bottom-sticker-inner">
-		          <f:submit value="${%Save}" />
-		        </div>
-		    </div>
-        </f:block>
-      </f:form>
-    </l:main-panel>
-  </l:layout>
+<j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:l="/lib/layout" xmlns:f="/lib/form" xmlns:dd="/lib/layout/dropdowns">
+  <j:set var="viewDisplayPart" value="${it.viewDisplayPart}"/>
+  <l:settings-subpage managementLink="${it.parent}" permission="${app.ADMINISTER}" title="${it.slicer.name}" header="${null}" includeBreadcrumb="true" noDefer="true">
+    <l:app-bar title="${it.slicer.name}${viewDisplayPart}">
+      <l:overflowButton icon="${null}" text="${%Configuration by View}" tooltip="${null}">
+        <j:forEach var="view" items="${it.parent.views}">
+          <dd:item icon="symbol-folder" text="${view}" href="${rootURL}/manage/${it.parent.urlName}/${it.slicer.url}/view?view=${h.urlEncode(view)}"/>
+        </j:forEach>
+      </l:overflowButton>
+    </l:app-bar>
+    <f:form method="post" name="sliceconfig" action="sliceconfigSubmit">
+      <j:set var="worklist" value="${it.worklist}"/>
+      <st:include page="sliceconfig.jelly" it="${it.slice}"/>
+      <f:bottomButtonBar>
+        <f:submit value="${%Save}"/>
+      </f:bottomButtonBar>
+    </f:form>
+  </l:settings-subpage>
 </j:jelly>
